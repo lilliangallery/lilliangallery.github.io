@@ -173,3 +173,25 @@ blockquote { font-family: var(--serif); font-size: clamp(28px, 3.7vw, 46px); lin
   .site-footer p { display: none; }
   .back-top { grid-column: 2; grid-row: 1; }
 }
+
+/* Artwork catalogue: same visual language as the existing cards */
+.art-image { width: 100%; border: 0; padding: 0; cursor: pointer; font: inherit; text-align: left; }
+.art-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-card[hidden] { display: none; }
+.artwork-more { display: flex; justify-content: center; margin-top: 44px; }
+.artwork-dialog { border: 0; padding: 0; width: min(980px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: var(--paper); color: var(--ink); }
+.artwork-dialog::backdrop { background: rgba(35,40,32,.62); backdrop-filter: blur(4px); }
+.dialog-layout { display: grid; grid-template-columns: 1.15fr 1fr; max-height: calc(100vh - 32px); }
+.dialog-layout > img { width: 100%; height: 100%; max-height: calc(100vh - 32px); object-fit: contain; background: #e9e3d7; }
+.dialog-copy { padding: 42px 40px; overflow: auto; }
+.dialog-copy h3 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; margin: 10px 0 26px; }
+.dialog-copy dl { margin: 0 0 30px; }
+.dialog-copy dl div { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.dialog-copy dt { font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.dialog-copy dd { margin: 0; font-size: 13px; }
+.dialog-close { position: absolute; top: 10px; right: 14px; z-index: 2; border: 0; background: rgba(245,241,232,.9); width: 38px; height: 38px; border-radius: 50%; font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); }
+@media (max-width: 760px) {
+  .dialog-layout { grid-template-columns: 1fr; overflow: auto; }
+  .dialog-layout > img { max-height: 52vh; }
+  .dialog-copy { padding: 28px 24px 34px; }
+}
