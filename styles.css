@@ -152,7 +152,7 @@ blockquote { font-family: var(--serif); font-size: clamp(28px, 3.7vw, 46px); lin
   .section { padding: 66px 5%; }
   .section-note { font-size: 16px; }
   .art-grid { grid-template-columns: 1fr 1fr; gap: 25px 12px; }
-  .art-image { height: 220px; }
+  .art-image { height: 250px; }
   .art-card-copy h3 { font-size: 23px; }
   .art-card-copy p { font-size: 10px; line-height: 1.5; }
   .art-card-copy > a { display: none; }
@@ -176,7 +176,7 @@ blockquote { font-family: var(--serif); font-size: clamp(28px, 3.7vw, 46px); lin
 
 /* Artwork catalogue: same visual language as the existing cards */
 .art-image { width: 100%; border: 0; padding: 0; cursor: pointer; font: inherit; text-align: left; }
-.art-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-image img { width: 100%; height: 100%; object-fit: contain; display: block; background: #e9e3d7; }
 .art-card[hidden] { display: none; }
 .artwork-more { display: flex; justify-content: center; margin-top: 44px; }
 .artwork-dialog { border: 0; padding: 0; width: min(980px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: var(--paper); color: var(--ink); }
@@ -195,3 +195,12 @@ blockquote { font-family: var(--serif); font-size: clamp(28px, 3.7vw, 46px); lin
   .dialog-layout > img { max-height: 52vh; }
   .dialog-copy { padding: 28px 24px 34px; }
 }
+
+/* Responsive artwork images: full painting visible on desktop and mobile */
+.art-image { height: auto; aspect-ratio: 4 / 5; }
+@media (max-width: 900px) { .art-image { height: auto; aspect-ratio: 3 / 4; } }
+@media (max-width: 560px) { .art-image { height: auto; aspect-ratio: 3 / 4; } }
+
+.dialog-description { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 24px; }
+
+.sold-badge { position: absolute; top: 14px; right: 14px; background: rgba(35,40,32,.82); color: #f5f1e8; font-size: 10px; letter-spacing: 2.5px; padding: 6px 12px 6px 14px; text-transform: uppercase; }

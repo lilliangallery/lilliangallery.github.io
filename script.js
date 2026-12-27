@@ -38,6 +38,7 @@ if (dialog) {
       const image = document.getElementById("dialog-image");
       image.src = d.image || button.querySelector("img").src; image.alt = d.title;
       setText("dialog-title", d.title);
+      setText("dialog-description", d.description);
       setText("dialog-category", d.category);
       setText("dialog-technique", d.technique);
       setText("dialog-medium", d.medium);
