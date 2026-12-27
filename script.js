@@ -45,7 +45,7 @@ if (dialog) {
       setText("dialog-dimensions", d.dimensions);
       setText("dialog-year", d.year);
       setText("dialog-availability", d.availability);
-      document.getElementById("dialog-price-row").style.display = d.price ? "" : "none";
+      document.getElementById("dialog-price-row").style.display = "none";
       setText("dialog-price", d.price);
       dialog.showModal();
     });
